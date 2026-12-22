@@ -1,0 +1,8 @@
+node_modules/
+src/vendor/
+models
+dist/
+*.log
+.DS_Store
+._*
+release/

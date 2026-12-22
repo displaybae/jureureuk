@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>주르륵</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="is-empty">
+<div class="drag"></div>
+<header class="top" id="top"><button class="brand" id="home" aria-label="다른 폴더 열기"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="9" height="9" rx="2.4" transform="rotate(-10 5.5 6.5)"/><path d="M2 11.5c0-1 .8-1.8 1.8-1.8h12.4c1 0 1.8.8 1.8 1.8v4.7c0 1-.8 1.8-1.8 1.8H3.800c-1 0-1.800-.8-1.800-1.800z"/></svg><span id="title">주르륵</span></button><button class="round" id="gear" aria-label="설정"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></button></header>
+<div class="strip" id="strip" hidden role="status"><b class="pct" id="pct"></b><div class="strip-mid"><div class="strip-line"><b id="s-what"></b><span id="s-n" class="mono"></span></div><div class="bar"><i id="s-bar"></i></div></div><button class="ghost" id="s-stop" hidden>멈추기</button></div>
+
+<main id="stage" tabindex="-1">
+  <section class="hello" id="hello">
+    <div class="pile" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1 class="display">사진 폴더를 놓아 주세요</h1>
+    <button class="btn btn-1 btn-lg" id="pick">폴더 고르기</button>
+    <div class="recent" id="recent"></div>
+  </section>
+  <div class="grid" id="grid" hidden></div>
+</main>
+
+<section class="flow" id="flow" hidden><div class="folds back" id="f-back"></div><canvas id="f-still"></canvas><canvas id="f-fly"></canvas><div class="folds front" id="f-front"></div><div class="flow-done" id="f-done" hidden></div></section>
+
+<div class="dock" id="dock" hidden>
+  <div class="act" id="act"></div>
+  <form class="composer" id="composer">
+    <div class="seg" id="tabs" role="tablist"><button type="button" role="tab" data-v="all">모두</button><button type="button" role="tab" data-v="purpose">목적별</button><button type="button" role="tab" data-v="people">사람별</button><button type="button" role="tab" data-v="junk">지울 후보</button></div>
+    <label class="find"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="m13.200 13.200 3.800 3.800"/></svg><input id="q" type="text" placeholder="바다, 생일 케이크, 강아지" aria-label="사진 찾기" autocomplete="off" spellcheck="false"></label>
+    <button type="button" class="round" id="q-x" aria-label="찾기 지우기" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="m6 6 8 8M14 6l-8 8"/></svg></button>
+    <button type="button" class="round" id="q-img" aria-label="사진으로 찾기" title="사진으로 찾기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"><rect x="2.500" y="3.500" width="15" height="13" rx="3"/><circle cx="7" cy="8" r="1.400"/><path d="m3.500 14.500 4-3.500 2.500 2 3.500-4 3.500 4"/></svg></button>
+    <input type="file" id="q-file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.bmp,.gif,.avif" hidden>
+  </form>
+</div>
+
+<div class="view" id="view" hidden role="dialog" aria-modal="true" aria-label="사진 보기"></div>
+<div class="shade" id="shade" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="droph" id="droph" hidden><b>여기에 놓기</b></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

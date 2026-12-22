@@ -1,0 +1,10 @@
+// 많은 사진: 읽는 속도, 훑기·정리 화면이 부드러운지. bigtest.mjs 폴더 데이터폴더 [영상폴더]
+import fs from 'node:fs'; import path from 'node:path'; import { launch } from './launch.mjs';
+const [dir, data] = process.argv.slice(2), a = await launch({ data, env: { PT_TRASH: '/tmp' } }), { ui } = a;
+const fps = async (name, fn) => { await ui.evaluate(() => { window.__f = []; let l = performance.now(); const t = n => { window.__f.push(n - l); l = n; if (window.__f) window.__r = requestAnimationFrame(t); }; requestAnimationFrame(t); }); await fn(); const f = await ui.evaluate(() => { cancelAnimationFrame(window.__r); const f = window.__f.slice(2); return f; }); const s = f.slice().sort((x, y) => x - y), q = p => s[Math.floor(s.length * p)].toFixed(1); console.log(name, `평균 ${(1000 * f.length / f.reduce((x, y) => x + y, 0)).toFixed(1)}fps, 가운데 ${q(.5)}ms, 95% ${q(.95)}ms, 99% ${q(.99)}ms, 50ms 넘은 프레임 ${f.filter(x => x > 50).length}/${f.length}`); };
+const t = Date.now(); await a.open(dir); await ui.waitForTimeout(4000); await fps('읽는 중 화면', () => ui.waitForTimeout(4000)); const r = await a.state('ready', 1500000); console.log(`읽기 ${r.fresh}장 ${((Date.now() - t) / 1000).toFixed(0)}초`, r.fresh ? `→ 100장에 ${(r.ms / r.fresh / 10).toFixed(1)}초` : '(저장된 결과 사용)');
+await fps('훑기', async () => { for (let i = 0; i < 40; i++) { await ui.mouse.move(640, 400); await ui.mouse.wheel(0, 700); await ui.waitForTimeout(40); } });
+await fps('목적별로 바꾸기', async () => { await ui.click('[data-v=purpose]'); await ui.waitForTimeout(1500); });
+await ui.click('#act .btn-1'); await ui.waitForTimeout(400); await ui.click('#sheet .btn-1:last-child'); const d = await a.state('done'); console.log('정리', d.ok, '장, 파일 옮기기', (d.ms / 1000).toFixed(1) + '초', '화면', JSON.stringify(d.flow));
+await ui.click('#undo'); const u = await a.state('undone'); console.log('되돌리기', u.ok, JSON.stringify(u.flow)); console.log('메모리', await a.app.evaluate(({ app }) => app.getAppMetrics().map(m => m.type + ' ' + Math.round(m.memory.workingSetSize / 1024) + 'MB').join(', ')));
+await a.quit(); process.exit(0);

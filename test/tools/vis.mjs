@@ -1,0 +1,7 @@
+// 사진 모델 바꿔 재기: vis.mjs 폴더 데이터폴더 모델이름 출력.json
+import fs from 'node:fs'; import { launch } from './launch.mjs';
+const [dir, data, m, out] = process.argv.slice(2), a = await launch({ data }); await a.open(dir); await a.state('ready'); const ids = await a.ui.evaluate(() => [...window.__pt.state().P.values()].map(p => [p.id, p.name]));
+const r = await a.en.evaluate(async ([ids, m]) => { const run = (w, m, t = []) => new Promise((ok, no) => { w.onmessage = e => (e.data.e ? no(new Error(e.data.e)) : ok(e.data.r)); w.postMessage(m, t); });
+  const w = new Worker('./mind.worker.js?r=vision&t=2&m=' + m, { type: 'module' }), o = []; let ms = 0; const c = new OffscreenCanvas(256, 256), S = m === 'vision_p16' ? 224 : 256;
+  for (const [id, n] of ids) { const b = await createImageBitmap(await (await fetch('/photo/' + id)).blob()); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(b, 0, 0, S, S); b.close(); const d = g.getImageData(0, 0, S, S).data, N = S * S, x = new Float32Array(3 * N); for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) x[i + k * N] = d[i * 4 + k] / 127.5 - 1; const t = performance.now(); o.push([n, await run(w, { n: 1, a: x, S })]); if (o.length > 1) ms += performance.now() - t; } return { o, ms: ms / (o.length - 1) }; }, [ids, m]);
+console.log(m, Math.round(r.ms) + 'ms/장(2갈래)'); fs.writeFileSync(out, JSON.stringify(r.o)); await a.quit(); process.exit(0);

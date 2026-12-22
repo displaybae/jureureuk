@@ -1,0 +1,12 @@
+// 정답표(사진을 눈으로 보고 적음). 목적은 받아들일 수 있는 답이 둘 이상일 수 있다. null = 사람이 봐도 애매해서 셈에서 뺌.
+const ov = {
+  pAnneMcClain_00: 'event people', pAnneMcClain_03: null, pAnneMcClain_05: null, pAnneMcClain_08: null, pAnneMcClain_13: null, pChristinaKoch_06: null, pChristinaKoch_10: null, pJessicaMeir_05: null, pJessicaMeir_09: null, pJessicaMeir_11: null, pJessicaMeir_15: null,
+  pJonnyKim_06: null, pJonnyKim_10: null, pJonnyKim_11: null, pJonnyKim_12: null, pJonnyKim_13: null, pSunitaWilliams_01: null, pSunitaWilliams_03: null, pSunitaWilliams_04: null, pVictorJGlover_03: null, pVictorJGlover_06: null, pVictorJGlover_07: null, pVictorJGlover_10: null, pVictorJGlover_14: null, pVictorJGlover_15: null,
+  beach_06: null, fog_04: 'travel', night_04: null, beach_03: 'scenery travel', temple_00: 'travel scenery', palace_02: 'travel etc', dog_00: 'pet people', dog_04: 'pet people', puppy_00: 'travel etc', puppy_03: 'travel etc', puppy_04: 'travel etc',
+  sushi_01: 'travel etc', sushi_02: 'travel etc', pizza_02: 'etc', pizza_03: 'etc', pizza_04: 'travel etc', receipt_00: 'etc', receipt_02: 'people', receipt_05: 'doc etc', concert_05: 'etc event', graduation_05: 'event people', party_00: null, party_03: null, party_02: 'food event',
+  screenshot2_02: null, screenshot2_03: null, screenshot2_04: null, screenshot2_05: null,
+  blurry_00: 'travel etc', blurry_01: 'event people', blurry_02: 'travel', blurry_03: 'people event', blurry_04: 'etc scenery', blurry_05: 'etc doc', blurry_06: 'etc travel', blurry_07: 'people', blurry_08: 'etc travel', blurry_09: 'travel etc',
+};
+const tag = { p: 'people event', beach: 'scenery', mountain: 'scenery', sunset: 'scenery', fog: 'scenery', night: 'scenery', lake2: 'scenery', snow2: 'scenery', eiffel: 'travel', temple: 'travel', palace: 'travel', street: 'travel', nightcity: 'travel', cat: 'pet', dog: 'pet', dog2: 'pet', puppy: 'pet', sushi: 'food', pizza: 'food', korean: 'food', korean2: 'food', noodle: 'food', coffee2: 'food', cake: 'food event', cake2: 'food event', receipt: 'doc', letter: 'doc', letter2: 'doc', concert: 'event people', graduation: 'event', party: 'event people', wedding2: 'event people', screenshot: 'screen', screenshot2: 'screen', screenshot3: 'screen', phone: 'screen', flower2: 'etc scenery', car2: 'etc travel', bokeh2: 'etc scenery travel' };
+export const tagOf = n => { const m = /^([a-z]+[0-9]?)_/i.exec(n); return /^p[A-Z]/.test(n) ? 'p' : m?.[1]; };
+export function purposeTruth(n) { const b = n.replace(/\.\w+$/, ''); const v = b in ov ? ov[b] : tag[tagOf(n)]; return v ? v.split(' ') : null; }

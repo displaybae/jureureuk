@@ -1,0 +1,37 @@
+appId: kr.chara.phototidy
+productName: 주르륵
+copyright: Copyright © 2026 Chara
+directories: { buildResources: build, output: dist }
+electronLanguages: [ko, en-US]
+asar: true
+# HEIC 풀이(LGPL)는 쓰는 사람이 바꿔 끼울 수 있게 묶음 밖에 둔다
+asarUnpack: ["src/vendor/libheif/**"]
+files: ["src/**/*", "package.json", "!**/._*", "!**/.DS_Store", "!**/node_modules/**"]
+extraResources:
+  - { from: models, to: models, filter: ["vision.onnx", "text.onnx", "tokenizer.json", "yunet.onnx", "sface.onnx", "face_landmarker.task"] }
+  - { from: licenses, to: licenses, filter: ["**/*", "!**/._*"] }
+# 서명 없이 배포한다. 백신이 의심하기 쉬운 것(실행 파일 압축·숨김 실행·관리자 권한 요구·원격 조각 내려받기)은 쓰지 않는다
+compression: normal
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  executableName: PhotoTidy
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+  legalTrademarks: 주르륵
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  packElevateHelper: false
+  shortcutName: 주르륵
+  uninstallDisplayName: 주르륵 ${version}
+  artifactName: Jureureuk-Setup-${version}.${ext}
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerLanguages: [ko_KR, en_US]
+  language: "1042"
+  displayLanguageSelector: false
+  differentialPackage: false
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+publish: null
